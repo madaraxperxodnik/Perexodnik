@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>@madarax333 | Space</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #bc13fe;
+            --accent-glow: rgba(188, 19, 254, 0.4);
+            --bg: #05010a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body { 
+            background: var(--bg); 
+            color: white; 
+            font-family: 'Inter', sans-serif; 
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* Анимированный фон */
+        .bg-wrapper {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; background: #080111; overflow: hidden;
+        }
+        .blob {
+            position: absolute; width: 300px; height: 300px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            border-radius: 50%; filter: blur(40px);
+            animation: move 15s infinite alternate;
+        }
+        .blob:nth-child(2) { background: radial-gradient(circle, #480ca8 0%, transparent 70%); animation-duration: 20s; right: -50px; bottom: 0; }
+        @keyframes move { from { transform: translate(-10%, -10%); } to { transform: translate(30%, 30%); } }
+
+        /* Интро */
+        #intro {
+            position: fixed; inset: 0; background: #000; z-index: 9999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: 0.8s ease-in-out;
+        }
+        .intro-title {
+            font-family: 'Syncopate', sans-serif; font-size: 8vw;
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-align: center;
+        }
+        .design-tag { font-size: 10px; color: #555; margin-top: 15px; letter-spacing: 2px; }
+
+        /* Контент */
+        .container { 
+            width: 100%; max-width: 480px; margin: 0 auto; padding: 80px 15px 40px 15px;
+            opacity: 0; transform: translateY(20px); transition: 1.2s all;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px; padding: 30px 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .neon-text {
+            font-family: 'Syncopate', sans-serif; text-align: center;
+            font-size: 1.4rem; margin-bottom: 35px;
+            color: #fff; text-shadow: 0 0 10px var(--accent);
+        }
+
+        /* Кнопки Ссылок (Мгновенный переход) */
+        .link-card {
+            display: block; text-decoration: none; color: white;
+            background: rgba(255,255,255,0.06); padding: 20px;
+            border-radius: 18px; margin-bottom: 12px; text-align: center;
+            font-weight: 600; border: 1px solid transparent;
+            transition: 0.3s; font-size: 16px;
+        }
+        .link-card:active { transform: scale(0.96); background: var(--accent); }
+
+        /* Товары */
+        .product {
+            background: rgba(255,255,255,0.03); border-radius: 15px;
+            padding: 15px; margin-bottom: 12px; border-left: 3px solid var(--accent);
+        }
+        .p-price { color: var(--accent); font-weight: 700; font-size: 1.1rem; margin: 4px 0; }
+        .p-desc { font-size: 13px; color: #bbb; line-height: 1.4; }
+
+        /* Форма Спама */
+        .input-group input, .input-group textarea {
+            width: 100%; background: rgba(0,0,0,0.5); border: 1px solid #333;
+            padding: 15px; border-radius: 12px; color: #fff; margin-bottom: 10px; 
+            outline: none; font-size: 16px;
+        }
+        .btn-send {
+            width: 100%; padding: 18px; background: #fff; color: #000;
+            border: none; border-radius: 12px; font-weight: 800; cursor: pointer;
+        }
+
+        /* Меню */
+        .burger { position: fixed; top: 20px; right: 20px; z-index: 1000; padding: 10px; cursor: pointer; }
+        .burger span { display: block; width: 22px; height: 2px; background: #fff; margin: 5px; }
+        .nav {
+            position: fixed; inset: 0; background: rgba(5, 1, 10, 0.98);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 999; clip-path: circle(0% at 90% 5%); transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .nav.open { clip-path: circle(150% at 90% 5%); }
+        .nav a { font-family: 'Syncopate'; font-size: 1.5rem; color: #fff; text-decoration: none; margin: 15px; }
+
+        @media (min-width: 768px) {
+            .intro-title { font-size: 3.5rem; }
+            .neon-text { font-size: 1.8rem; }
+            .link-card:hover { transform: scale(1.03); background: var(--accent); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-wrapper">
+    <div class="blob"></div>
+    <div class="blob"></div>
+</div>
+
+<div id="intro">
+    <div class="intro-title">@madarax333</div>
+    <div class="design-tag">DESIGN @WINTERMER3OSTB</div>
+</div>
+
+<div class="burger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+</div>
+
+<div class="nav" id="mainNav">
+    <a href="#links" onclick="toggleNav()">LINKS</a>
+    <a href="#products" onclick="toggleNav()">STORE</a>
+    <a href="#spam" onclick="toggleNav()">CONTACT</a>
+</div>
+
+<div class="container" id="content">
+    <div class="glass">
+        <h1 class="neon-text">@madarax333</h1>
+        
+        <div id="links-container"></div>
+
+        <h2 style="font-family: 'Syncopate'; font-size: 0.9rem; margin: 40px 0 15px 0; color: var(--accent); letter-spacing: 1px;">STORE / ТОВАРЫ</h2>
+        <div id="products-container"></div>
+
+        <div id="spam" class="input-group" style="margin-top: 40px;">
+            <h2 style="font-family: 'Syncopate'; font-size: 0.9rem; margin-bottom: 15px; letter-spacing: 1px;">SPAM BLOCK</h2>
+            <input type="text" id="tg_user" placeholder="Ваш @username">
+            <textarea id="tg_msg" rows="4" placeholder="Текст сообщения..."></textarea>
+            <button class="btn-send" onclick="sendMsg()">SEND TO TELEGRAM</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+<script>
+    // --- ДАННЫЕ FIREBASE (Должны совпадать с админкой) ---
+    const firebaseConfig = {
+        apiKey: "AIzaSyBj88TL6RR-EvughS_C4726WAQbJ8jEtbw",
+        authDomain: "project-39dd8.firebaseapp.com",
+        projectId: "project-39dd8",
+        storageBucket: "project-39dd8.firebasestorage.app",
+        messagingSenderId: "651850432278",
+        appId: "1:651850432278:web:5ef9aac786c5add7295a37"
+    };
+    const BOT_TOKEN = "8582708281:AAEzIIy2FNIw9jP0dQLF8YOfL_W7-GeQmz8";
+    const ADMIN_ID = "8203402729";
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    window.onload = () => {
+        setTimeout(() => {
+            document.getElementById('intro').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('intro').style.display = 'none';
+                document.getElementById('content').style.opacity = '1';
+                document.getElementById('content').style.transform = 'translateY(0)';
+            }, 800);
+        }, 2200);
+    };
+
+    function toggleNav() { document.getElementById('mainNav').classList.toggle('open'); }
+
+    // Загрузка ссылок с прямым переходом
+    db.collection("links").orderBy("createdAt", "desc").onSnapshot(snap => {
+        const c = document.getElementById("links-container");
+        c.innerHTML = "";
+        snap.forEach(doc => {
+            const data = doc.data();
+            // Используем прямой href
+            c.innerHTML += `<a href="${data.url}" class="link-card">${data.name}</a>`;
+        });
+    });
+
+    db.collection("products").orderBy("createdAt", "desc").onSnapshot(snap => {
+        const c = document.getElementById("products-container");
+        c.innerHTML = "";
+        snap.forEach(doc => {
+            const d = doc.data();
+            c.innerHTML += `<div class="product">
+                <div style="font-weight:700; font-size:15px;">${d.title}</div>
+                <div class="p-price">${d.price}</div>
+                <div class="p-desc">${d.desc}</div>
+            </div>`;
+        });
+    });
+
+    function sendMsg() {
+        const user = document.getElementById('tg_user').value;
+        const msg = document.getElementById('tg_msg').value;
+        if(!user || !msg) return alert("Заполни поля!");
+        
+        const text = `📬 Сообщение!\nОт: ${user}\nТекст: ${msg}`;
+        fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${ADMIN_ID}&text=${encodeURIComponent(text)}`)
+        .then(() => { alert("Успешно!"); document.getElementById('tg_msg').value = ""; });
+    }
+</script>
+</body>
+</html>
